@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #030305;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    color: #ffffff;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Viewport glow border vignette */
+.viewport-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: inset 0 0 35px 2px rgba(0, 140, 255, 0.4), inset 0 0 10px 1px rgba(0, 229, 255, 0.2);
+}
+
+/* Main Container */
+.nimi-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #030305;
+    cursor: crosshair;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Starfield Background */
+.starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: pulseStar var(--duration, 3s) infinite ease-in-out;
+}
+
+@keyframes pulseStar {
+    0%, 100% { opacity: 0.1; transform: scale(0.8); }
+    50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* Creature Root Wrapper */
+.creature-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* 3D Core Container */
+.core-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    margin-left: -50px;
+    margin-top: -50px;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    z-index: 20;
+    pointer-events: none;
+    transition: transform 0.05s ease-out;
+}
+
+/* Core Aura Glow Sphere */
+.core-aura {
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: #00E5FF;
+    box-shadow: 0 0 50px 20px rgba(0, 229, 255, 0.5);
+    opacity: 0.3;
+    transform: translateZ(-20px);
+    animation: coreBreathe 3s infinite ease-in-out;
+}
+
+@keyframes coreBreathe {
+    0%, 100% { transform: translateZ(-20px) scale(1); opacity: 0.3; }
+    50% { transform: translateZ(-20px) scale(1.15); opacity: 0.5; }
+}
+
+/* Orbital 3D Glass Rings */
+.orbital-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    background: radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+    box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.18), 0 0 10px rgba(0, 229, 255, 0.12);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transform-style: preserve-3d;
+}
+
+.ring-0 { animation: orbitRotate0 15s linear infinite; }
+.ring-1 { animation: orbitRotate1 17s linear infinite; }
+.ring-2 { animation: orbitRotate2 19s linear infinite; }
+.ring-3 { animation: orbitRotate3 21s linear infinite; }
+
+@keyframes orbitRotate0 {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+@keyframes orbitRotate1 {
+    0% { transform: rotateX(360deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(0deg) rotateY(360deg) rotateZ(-360deg); }
+}
+
+@keyframes orbitRotate2 {
+    0% { transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(0deg) rotateZ(360deg); }
+}
+
+@keyframes orbitRotate3 {
+    0% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+    100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+}
+
+/* Eyes Container */
+.eyes-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    z-index: 30;
+    transform: translateZ(30px);
+    transition: transform 0.05s ease-out;
+}
+
+.eye {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 15px 5px #00E5FF;
+}
+
+/* Tentacle Segments */
+.tentacle-segment {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), #7B61FF);
+    box-shadow: 0 0 15px rgba(123, 97, 255, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    transform-origin: center center;
+    animation: segmentPulse var(--pulse-duration, 2.5s) infinite ease-in-out;
+}
+
+@keyframes segmentPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 0.95; }
+}
+
+/* Instructional Banner */
+.instruction-banner {
+    position: absolute;
+    bottom: 32px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 50;
+    transition: opacity 0.4s ease;
+}
+
+.instruction-banner.fade-out {
+    opacity: 0;
+}

@@ -1,0 +1,20 @@
+:root {
+  /* Colors */
+  --bg-primary: #000000;
+  --bg-secondary: #030305;
+  --color-cyan: #00E5FF;
+  --color-cyan-glow: rgba(0, 229, 255, 0.4);
+  --color-lavender: #7B61FF;
+  --color-lavender-glow: rgba(123, 97, 255, 0.4);
+  --color-purple-neon: #a27bfa;
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-subtle: rgba(255, 255, 255, 0.4);
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Orbitron', 'Inter', sans-serif;
+
+  /* Easing & Transitions */
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
