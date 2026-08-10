@@ -165,4 +165,4 @@ Designed and developed by **Shobhit** (`shobhit-pixel`).
 
 - **GitHub**: [@shobhit-pixel](https://github.com/shobhit-pixel)
 - **Email**: [formailshobhit@gmail.com](mailto:formailshobhit@gmail.com)
-- **Instagram**: [@shobhit-pixel](https://instagram.com/shobhit-pixel)
+- **Instagram**: [@shobhit_k_tripathi](https://instagram.com/shobhit_k_tripathi)
