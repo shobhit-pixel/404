@@ -2,7 +2,6 @@
 
 A high-performance, standalone React & Vite web application featuring a 3D animated cosmic core entity with dynamic spring physics, custom interactive particle tentacles, glassmorphism UI components, and a space error page architecture.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![React](https://img.shields.io/badge/React-18.3-cyan.svg)
 ![Vite](https://img.shields.io/badge/Vite-5.4-purple.svg)
 ![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen.svg)
@@ -21,6 +20,7 @@ A high-performance, standalone React & Vite web application featuring a 3D anima
   - Tentacle striking motion that smoothly curves toward user cursor pauses.
   - 3D core perspective tilt and eye-tracking following cursor movement.
 - **Glassmorphism Action Button**: Translucent glass button with rocket icon, purple glow highlights, upward lift on hover, and rightward sliding arrow.
+- **Light & Dark Mode**: Top-right capsule switch for seamless Theme switching with persistent `localStorage` preference.
 - **Zero Scrollbars & Locked Viewport**: Full-screen 100vw × 100vh layout with zero page scrollbars, zero horizontal shift, and zero external branding.
 - **Cosmic Starfield**: 80-particle randomized twinkling star background.
 - **Accessibility & Motion Preference**: Built-in support for `@media (prefers-reduced-motion: reduce)`.
@@ -50,9 +50,12 @@ nimi-404-app/
 │   │   ├── StarBackground/
 │   │   │   ├── StarBackground.jsx # Randomized twinkling cosmic starfield
 │   │   │   └── StarBackground.css # Pulsing star keyframe animations
-│   │   └── Button/
-│   │       ├── Button.jsx         # Translucent glassmorphism button component
-│   │       └── Button.css         # Glow, hover lift & arrow slide transitions
+│   │   ├── Button/
+│   │   │   ├── Button.jsx         # Translucent glassmorphism button component
+│   │   │   └── Button.css         # Glow, hover lift & arrow slide transitions
+│   │   └── ThemeToggle/
+│   │       ├── ThemeToggle.jsx    # Capsule theme toggle button
+│   │       └── ThemeToggle.css    # Frosted glass toggle styling
 │   ├── layouts/
 │   │   └── MainLayout.jsx         # Full-bleed viewport container with ambient vignette
 │   ├── pages/
@@ -62,7 +65,7 @@ nimi-404-app/
 │   │   └── NotFound.css           # Composition spacing, neon 4 styling & text rules
 │   ├── styles/
 │   │   ├── global.css             # Viewport lock, resets & scrollbar removal
-│   │   └── variables.css          # Design system color tokens & typography
+│   │   └── variables.css          # Design system color tokens & light/dark theme variables
 │   ├── App.jsx                    # React Router configuration
 │   └── main.jsx                   # React root entry mount
 ├── index.html                     # HTML root template
@@ -156,6 +159,10 @@ A glassmorphism action button with built-in React Router navigation support.
 
 ---
 
-## 📄 License
+## 👨‍💻 Creator & Developer
 
-This project is open-source and available under the [MIT License](LICENSE).
+Designed and developed by **Shobhit** (`shobhit-pixel`).
+
+- **GitHub**: [@shobhit-pixel](https://github.com/shobhit-pixel)
+- **Email**: [formailshobhit@gmail.com](mailto:formailshobhit@gmail.com)
+- **Instagram**: [@shobhit-pixel](https://instagram.com/shobhit-pixel)
