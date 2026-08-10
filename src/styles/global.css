@@ -10,6 +10,7 @@ html, body, #root {
   width: 100vw;
   height: 100vh;
   overflow: hidden !important;
+  background: var(--bg-gradient);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -17,6 +18,7 @@ html, body, #root {
   -webkit-user-select: none;
   touch-action: none;
   overscroll-behavior: none;
+  transition: background 0.4s var(--transition-smooth), color 0.4s var(--transition-smooth);
 }
 
 /* Ambient Edge Vignette Glow */
@@ -25,7 +27,12 @@ html, body, #root {
   inset: 0;
   pointer-events: none;
   z-index: 100;
-  box-shadow: inset 0 0 40px 2px rgba(0, 140, 255, 0.3), inset 0 0 12px 1px rgba(0, 229, 255, 0.15);
+  box-shadow: inset 0 0 40px 2px rgba(0, 140, 255, 0.25), inset 0 0 12px 1px rgba(0, 229, 255, 0.12);
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="light"] .viewport-glow {
+  box-shadow: inset 0 0 50px 2px rgba(99, 102, 241, 0.15), inset 0 0 15px 1px rgba(124, 58, 237, 0.08);
 }
 
 /* Hide scrollbars globally */

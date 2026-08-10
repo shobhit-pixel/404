@@ -3,11 +3,13 @@
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+  background: var(--bg-gradient);
   background-color: var(--bg-primary);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 10;
+  transition: background 0.4s ease;
 }
 
 .not-found-wrapper {
@@ -18,7 +20,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1500px;
   padding: 0 32px;
 }
 
@@ -27,27 +29,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 50px;
+  gap: 40px;
   position: relative;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   width: 100%;
 }
 
-/* Digit 4 Styling (Matching Reference Image) */
+/* Digit 4 Styling (Adaptive Theme Colors, Larger Scale) */
 .digit-4 {
   font-family: var(--font-display);
-  font-size: 210px;
+  font-size: 300px;
   font-weight: 800;
-  line-height: 1;
-  color: rgba(22, 12, 45, 0.45);
-  -webkit-text-stroke: 2.5px rgba(180, 145, 255, 0.9);
+  line-height: 0.88;
+  color: var(--digit-bg);
+  -webkit-text-stroke: 3.2px var(--digit-stroke);
   text-shadow: 
-    0 0 25px rgba(162, 123, 250, 0.65),
-    0 0 55px rgba(123, 97, 255, 0.4),
-    0 0 90px rgba(0, 229, 255, 0.25);
+    0 0 30px var(--digit-shadow-1),
+    0 0 65px var(--digit-shadow-2),
+    0 0 100px var(--color-cyan-glow);
   user-select: none;
   animation: digitNeonBreathe 4s infinite ease-in-out;
   flex-shrink: 0;
+  transition: color 0.4s ease, -webkit-text-stroke 0.4s ease, text-shadow 0.4s ease, font-size 0.3s ease;
 }
 
 .left-digit {
@@ -61,16 +64,16 @@
 @keyframes digitNeonBreathe {
   0%, 100% {
     text-shadow: 
-      0 0 25px rgba(162, 123, 250, 0.65),
-      0 0 55px rgba(123, 97, 255, 0.4),
-      0 0 90px rgba(0, 229, 255, 0.25);
+      0 0 30px var(--digit-shadow-1),
+      0 0 65px var(--digit-shadow-2),
+      0 0 100px var(--color-cyan-glow);
     transform: translateY(0);
   }
   50% {
     text-shadow: 
-      0 0 35px rgba(162, 123, 250, 0.85),
-      0 0 70px rgba(123, 97, 255, 0.6),
-      0 0 110px rgba(0, 229, 255, 0.4);
+      0 0 40px var(--digit-shadow-1),
+      0 0 80px var(--digit-shadow-2),
+      0 0 120px var(--color-cyan-glow);
     transform: translateY(-2px);
   }
 }
@@ -93,7 +96,7 @@
   align-items: center;
   text-align: center;
   max-width: 640px;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 /* Framed Heading with Horizontal Lines & Dots */
@@ -109,7 +112,8 @@
 .heading-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(162, 123, 250, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-purple-neon), transparent);
+  opacity: 0.5;
 }
 
 .dot-node {
@@ -117,7 +121,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--color-purple-neon);
-  box-shadow: 0 0 10px var(--color-purple-neon), 0 0 15px rgba(162, 123, 250, 0.85);
+  box-shadow: 0 0 10px var(--color-purple-neon), 0 0 15px var(--color-lavender-glow);
 }
 
 .not-found-title {
@@ -128,6 +132,7 @@
   color: var(--text-primary);
   text-transform: uppercase;
   white-space: nowrap;
+  transition: color 0.4s ease;
 }
 
 .not-found-subtitle {
@@ -136,6 +141,7 @@
   font-weight: 400;
   color: var(--text-muted);
   line-height: 1.5;
+  transition: color 0.4s ease;
 }
 
 /* Action Button Container */
@@ -146,30 +152,31 @@
 }
 
 /* Responsive Scaling */
-@media (max-width: 1200px) {
+@media (max-width: 1300px) {
   .composition-404 {
     gap: 30px;
   }
   .digit-4 {
-    font-size: 170px;
+    font-size: 240px;
+    -webkit-text-stroke-width: 2.8px;
   }
   .core-zero-wrapper {
-    width: 380px;
-    height: 380px;
+    width: 400px;
+    height: 400px;
   }
 }
 
-@media (max-width: 868px) {
+@media (max-width: 960px) {
   .composition-404 {
-    gap: 16px;
+    gap: 20px;
   }
   .digit-4 {
-    font-size: 120px;
-    -webkit-text-stroke-width: 1.8px;
+    font-size: 170px;
+    -webkit-text-stroke-width: 2.2px;
   }
   .core-zero-wrapper {
-    width: 300px;
-    height: 300px;
+    width: 320px;
+    height: 320px;
   }
   .not-found-title {
     font-size: 12px;
@@ -181,17 +188,17 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 580px) {
   .composition-404 {
-    gap: 8px;
+    gap: 10px;
   }
   .digit-4 {
-    font-size: 85px;
-    -webkit-text-stroke-width: 1.5px;
+    font-size: 110px;
+    -webkit-text-stroke-width: 1.8px;
   }
   .core-zero-wrapper {
-    width: 220px;
-    height: 220px;
+    width: 240px;
+    height: 240px;
   }
 }
 

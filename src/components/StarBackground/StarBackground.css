@@ -9,13 +9,18 @@
 .star {
   position: absolute;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--star-color);
   animation: pulseStar 3s infinite ease-in-out;
+  transition: background 0.4s ease;
 }
 
 @keyframes pulseStar {
   0%, 100% { opacity: 0.15; transform: scale(0.8); }
-  50% { opacity: 0.85; transform: scale(1.25); }
+  50% { opacity: 0.75; transform: scale(1.25); }
+}
+
+[data-theme="light"] .star {
+  opacity: 0.35;
 }
 
 @media (prefers-reduced-motion: reduce) {

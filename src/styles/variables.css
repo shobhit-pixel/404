@@ -1,20 +1,74 @@
 :root {
-  /* Colors */
+  /* Default (Dark Mode) */
   --bg-primary: #000000;
   --bg-secondary: #030305;
+  --bg-gradient: radial-gradient(circle at 50% 50%, #080612 0%, #000000 100%);
   --color-cyan: #00E5FF;
   --color-cyan-glow: rgba(0, 229, 255, 0.4);
   --color-lavender: #7B61FF;
   --color-lavender-glow: rgba(123, 97, 255, 0.4);
   --color-purple-neon: #a27bfa;
   --text-primary: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.65);
   --text-subtle: rgba(255, 255, 255, 0.4);
 
-  /* Fonts */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Orbitron', 'Inter', sans-serif;
+  /* Digit 4 Colors */
+  --digit-bg: rgba(22, 12, 45, 0.45);
+  --digit-stroke: rgba(180, 145, 255, 0.9);
+  --digit-shadow-1: rgba(162, 123, 250, 0.65);
+  --digit-shadow-2: rgba(123, 97, 255, 0.4);
+
+  /* Starfield Particle Color */
+  --star-color: #ffffff;
+
+  /* Button Styles */
+  --btn-bg: rgba(18, 12, 38, 0.65);
+  --btn-border: rgba(162, 123, 250, 0.45);
+  --btn-text: #ffffff;
+  --btn-glow: rgba(162, 123, 250, 0.25);
+  --btn-hover-bg: rgba(28, 18, 56, 0.85);
+
+  /* Toggle Button */
+  --toggle-bg: rgba(255, 255, 255, 0.1);
+  --toggle-border: rgba(255, 255, 255, 0.2);
+  --toggle-icon: #ffffff;
 
   /* Easing & Transitions */
   --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  /* Light Mode Palette */
+  --bg-primary: #f5f6fe;
+  --bg-secondary: #eef0fc;
+  --bg-gradient: radial-gradient(circle at 50% 50%, #f8f9ff 0%, #e6ebff 100%);
+  --color-cyan: #0099ff;
+  --color-cyan-glow: rgba(0, 153, 255, 0.3);
+  --color-lavender: #6366f1;
+  --color-lavender-glow: rgba(99, 102, 241, 0.3);
+  --color-purple-neon: #7c3aed;
+  --text-primary: #1e1b4b;
+  --text-muted: rgba(30, 27, 75, 0.7);
+  --text-subtle: rgba(30, 27, 75, 0.45);
+
+  /* Digit 4 Colors */
+  --digit-bg: rgba(238, 242, 255, 0.7);
+  --digit-stroke: rgba(124, 58, 237, 0.85);
+  --digit-shadow-1: rgba(124, 58, 237, 0.35);
+  --digit-shadow-2: rgba(99, 102, 241, 0.25);
+
+  /* Starfield Particle Color */
+  --star-color: #6366f1;
+
+  /* Button Styles */
+  --btn-bg: rgba(255, 255, 255, 0.75);
+  --btn-border: rgba(124, 58, 237, 0.4);
+  --btn-text: #1e1b4b;
+  --btn-glow: rgba(124, 58, 237, 0.2);
+  --btn-hover-bg: rgba(255, 255, 255, 0.95);
+
+  /* Toggle Button */
+  --toggle-bg: rgba(255, 255, 255, 0.8);
+  --toggle-border: rgba(124, 58, 237, 0.3);
+  --toggle-icon: #7c3aed;
 }
